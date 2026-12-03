@@ -3,6 +3,9 @@ on: [pull_request]
 
 jobs:
   build:
+    # pkg.pr.new previews need its GitHub App, which is only installed upstream.
+    # Skip it in forks/copies so it doesn't fail on every pull request.
+    if: github.repository == 'jplhomer/superflare'
     runs-on: ubuntu-latest
 
     steps:
